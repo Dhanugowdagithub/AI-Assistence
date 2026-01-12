@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%  include 'aiapp/cdnlines.html' %}
+    <title>AI Mental Health Resource Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f4f4f4;
+            display: none; /* Initially hidden */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mental Health Resource Finder</h2>
+        <p>Enter symptoms to find the best resources</p>
+
+        <input type="text" id="symptoms" placeholder="E.g. anxiety, stress, depression">
+        <button onclick="findResources()">Find Resources</button>
+
+        <div class="result" id="resourceResult"></div>
+    </div>
+
+    <script>
+        function findResources() {
+            let input = document.getElementById("symptoms").value.toLowerCase();
+            let resultBox = document.getElementById("resourceResult");
+            let resources = {
+                "anxiety": "Recommended: Meditation Apps, Breathing Exercises, Therapy Sessions.",
+                "depression": "Recommended: CBT Therapy, Journaling, Support Groups.",
+                "stress": "Recommended: Yoga, Mindfulness, Talking to a Therapist.",
+                "insomnia": "Recommended: Sleep Hygiene Tips, Relaxation Techniques, Melatonin.",
+                "ptsd": "Recommended: EMDR Therapy, Trauma Support Groups, Mindfulness."
+            };
+
+            let foundResource = "No specific resource found. Try consulting a professional.";
+            
+            // Check for matching keywords
+            for (let keyword in resources) {
+                if (input.includes(keyword)) {
+                    foundResource = resources[keyword];
+                    break;
+                }
+            }
+
+            resultBox.innerHTML = foundResource;
+            resultBox.style.display = "block"; // Show result box
+        }
+    </script>
+
+</body>
+</html>

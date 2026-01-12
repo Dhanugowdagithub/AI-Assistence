@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mental Health Companion</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tensorflow/3.0.0/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/toxicity"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        textarea {
+            width: 90%;
+            height: 80px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        .chat-box {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f4f4f4;
+            max-height: 200px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .user-message {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .ai-message {
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>🤖 AI Mental Health Companion</h2>
+        <p>Type or Speak about how you're feeling</p>
+
+        <textarea id="userInput" placeholder="What's on your mind?"></textarea>
+        <button onclick="getAIResponse()">Send</button>
+        <button onclick="startVoiceRecognition()">🎤 Speak</button>
+
+        <div class="chat-box" id="chatBox"></div>
+    </div>
+
+    <script>
+        function getAIResponse() {
+            let userText = document.getElementById("userInput").value.toLowerCase();
+            let chatBox = document.getElementById("chatBox");
+
+            let responses = {
+                "sad": "😢 I'm here for you. Try listening to some calming music or talking to a friend.",
+                "anxious": "😟 Breathe in… Breathe out… You’re going to be okay. Try mindfulness exercises.",
+                "depressed": "💙 You are not alone. Talking to a loved one or a therapist can help.",
+                "angry": "😡 It’s okay to feel angry. Try deep breathing or stepping away for a moment.",
+                "lonely": "💙 You matter! Try reaching out to someone or doing something you love.",
+                "stressed": "🧘 Take a deep breath. Maybe try some yoga or a short walk.",
+                "excited": "🎉 That’s amazing! Enjoy the moment and celebrate yourself!",
+                "happy": "😊 That’s great to hear! Keep spreading positivity!",
+                "bored": "😊 No warries im always be there for you , no matter what comes will always hold your hand",
+                "alone": "No warries im there for your not alone anymore......",
+                "bore": "😊 im here for you to make you feel happy"
+            };
+
+            let botResponse = "I'm here for you. It's okay to feel this way. Would you like to talk more?";
+
+            for (let key in responses) {
+                if (userText.includes(key)) {
+                    botResponse = responses[key];
+                    break;
+                }
+            }
+
+            chatBox.innerHTML += `<p class="user-message">You: ${userText}</p>`;
+            chatBox.innerHTML += `<p class="ai-message">AI: ${botResponse}</p>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function startVoiceRecognition() {
+            let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.lang = 'en-US';
+
+            recognition.onresult = function(event) {
+                let spokenText = event.results[0][0].transcript;
+                document.getElementById("userInput").value = spokenText;
+                getAIResponse(); // Auto analyze after speech
+            };
+
+            recognition.start();
+        }
+    </script>
+
+</body>
+</html>

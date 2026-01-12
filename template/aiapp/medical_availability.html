@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%  include 'aiapp/cdnlines.html' %}
+    <title>Emergency Hospital Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #map {
+            width: 100%;
+            height: 500px;
+            margin-top: 8px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Emergency Hospital & Ambulance Finder</h2>
+    <p>Click the button to find the nearest hospital and the fastest route.</p>
+
+    <button onclick="findNearestHospital()">Find Nearest Hospital</button>
+
+    <div id="map"></div>
+    <h2><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d62190.13739560609!2d77.50021837143028!3d13.043081239693299!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d8b1c788b1d%3A0x9232dd8abd838c92!2sAPPONIX%20academy!5e0!3m2!1sen!2sin!4v1724403327808!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></h2> 
+
+    <script>
+        let map, service, directionsService, directionsRenderer;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: 37.7749, lng: -122.4194 }, // Default location (San Francisco)
+                zoom: 12
+            });
+
+            service = new google.maps.places.PlacesService(map);
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer();
+            directionsRenderer.setMap(map);
+        }
+
+        function findNearestHospital() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    let userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+
+                    map.setCenter(userLocation);
+
+                    let request = {
+                        location: userLocation,
+                        radius: 5000, // Search within 5km
+                        type: ['hospital']
+                    };
+
+                    service.nearbySearch(request, (results, status) => {
+                        if (status === google.maps.places.PlacesServiceStatus.OK && results.length > 0) {
+                            let nearestHospital = results[0];
+                            let hospitalLocation = nearestHospital.geometry.location;
+
+                            findShortestRoute(userLocation, hospitalLocation);
+
+                            alert(`Nearest Hospital: ${nearestHospital.name}`);
+                        } else {
+                            alert("No nearby hospitals found.");
+                        }
+                    });
+
+                }, error => {
+                    alert("Error: Unable to access location. Please enable GPS.");
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function findShortestRoute(start, end) {
+            let request = {
+                origin: start,
+                destination: end,
+                travelMode: 'DRIVING'
+            };
+
+            directionsService.route(request, (result, status) => {
+                if (status === 'OK') {
+                    directionsRenderer.setDirections(result);
+                } else {
+                    alert("Could not find a route.");
+                }
+            });
+        }
+    </script>
+
+    <script async defer 
+        src="https://maps.app.goo.gl/AtU4quDgW6jiS9Yz6">
+    </script>
+
+</body>
+</html>

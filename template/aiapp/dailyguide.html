@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include 'aiapp/cdnlines.html' %}
+    <title>Guided Meditation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #A8E6CF, #DCEDC1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 320px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #66A6FF;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4A90E2;
+        }
+
+        audio {
+            margin-top: 15px;
+            width: 100%;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Guided Meditation</h2>
+    <p>Select a meditation type:</p>
+
+    <select id="meditationType">
+        <option value="">-- Choose One --</option>
+        <option value="stress">Stress Relief</option>
+        <option value="sleep">Better Sleep</option>
+        <option value="focus">Improve Focus</option>
+        <option value="anxiety">Anxiety Relief</option>
+    </select>
+
+    <!-- IMPORTANT: type="button" -->
+    <button type="button" onclick="playMeditation()">
+        Start Meditation
+    </button>
+
+    <audio id="meditationAudio" controls></audio>
+</div>
+
+<script>
+    function playMeditation() {
+        const type = document.getElementById("meditationType").value;
+        const audio = document.getElementById("meditationAudio");
+
+        const audioMap = {
+            stress: "{% static 'audio/stress.mp3' %}",
+            sleep: "{% static 'audio/better sleep.mp3' %}",
+            focus: "{% static 'audio/focus.mp3' %}",
+            anxiety: "{% static 'audio/anxity.mp3' %}"
+        };
+
+        if (!type) {
+            alert("Please select a meditation type.");
+            return;
+        }
+
+        audio.src = audioMap[type];
+        audio.style.display = "block";
+        audio.load();
+        audio.play().catch(err => console.error(err));
+    }
+</script>
+
+</body>
+</html>
+

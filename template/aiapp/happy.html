@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mood Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .header {
+            background: #ffeb3b;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .mode {
+            color: #2e7d32;
+            margin: 5px 0;
+        }
+
+        .chat-container {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #ffffff;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-radius: 15px;
+        }
+
+        .user {
+            background: #d1e7ff;
+            margin-left: auto;
+        }
+
+        .bot {
+            background: #e8f5e9;
+        }
+
+        .input-area {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .input-area input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .input-area button {
+            margin-left: 10px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background: #4caf50;
+            color: white;
+            cursor: pointer;
+        }
+
+        .mode-btn {
+            margin: 5px;
+            padding: 6px 14px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .happy { background: #ff9800; color: #fff; }
+        .sad { background: #607d8b; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div>🤖 Mood Chatbot</div>
+    <div class="mode" id="modeText">Mode: Not Selected</div>
+    <button class="mode-btn happy" onclick="setMode('happy')">😊 Happy</button>
+    <button class="mode-btn sad" onclick="setMode('sad')">😢 Sad</button>
+</div>
+
+<div class="chat-container" id="chatContainer"></div>
+
+<div class="input-area">
+    <input type="text" id="userInput" placeholder="Type your message..." onkeypress="handleEnter(event)">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+    let currentMode = null;
+
+    function setMode(mode) {
+        currentMode = mode;
+        document.getElementById("modeText").innerText =
+            mode === "happy" ? "😊 Happy Mode Active" : "😢 Sad Mode Active";
+
+        addBotMessage(
+            mode === "happy"
+            ? "Yayyy! 🎉 I'm feeling super happy! Talk to me 😊"
+            : "Hey 😔 I'm here with you. You can talk freely."
+        );
+    }
+
+    function sendMessage() {
+        const input = document.getElementById("userInput");
+        const text = input.value.trim();
+        if (!text) return;
+
+        addUserMessage(text);
+        input.value = "";
+
+        setTimeout(() => addBotMessage(generateReply(text)), 400);
+    }
+
+    function handleEnter(e) {
+        if (e.key === "Enter") sendMessage();
+    }
+
+    function addUserMessage(text) {
+        const div = document.createElement("div");
+        div.className = "message user";
+        div.innerText = text;
+        chatContainer.appendChild(div);
+        scrollDown();
+    }
+
+    function addBotMessage(text) {
+        const div = document.createElement("div");
+        div.className = "message bot";
+        div.innerText = text;
+        chatContainer.appendChild(div);
+        scrollDown();
+    }
+
+    // 🧠 ONE Unified Reply Engine
+    function generateReply(userText) {
+        if (!currentMode) return "Please select a mood first 🙂";
+
+        const t = userText.toLowerCase();
+
+        // Shared safety
+        if (t.includes("kill") || t.includes("killing")) {
+            return currentMode === "happy"
+                ? "Hey 😊 Let’s keep things positive — want to tell me what’s bothering you?"
+                : "I can’t help with harm 😔 But I want to understand how you’re feeling.";
+        }
+
+        if (t.includes("death") || t.includes("die")) {
+            return currentMode === "happy"
+                ? "That’s a deep thought 💭 Want to talk about it gently?"
+                : "That sounds heavy 😔 I’m here if you want to share.";
+        }
+
+        if (t.includes("lonely") || t.includes("alone")) {
+            return currentMode === "happy"
+                ? "You’re not alone at all 😊 I’m right here!"
+                : "Feeling alone can hurt 😔 But you’re not alone here.";
+        }
+
+        if (t.includes("tired") || t.includes("sleepy")) {
+            return currentMode === "happy"
+                ? "Sleepy? 😴 Rest a bit and come back refreshed 😊"
+                : "You sound exhausted 😔 Please take care of yourself.";
+        }
+
+        // Mood-specific tone
+        const happyReplies = [
+            "Haha 😄 that sounds interesting! Tell me more 🎈",
+            "Niceee! 🎉 I'm enjoying this chat 😊",
+            "Wow! 🌟 That made me smile!",
+            "Ooo ✨ go on, I'm listening 😄"
+        ];
+
+        const sadReplies = [
+            "I’m listening 😔 Take your time.",
+            "That sounds really hard 💙",
+            "It’s okay to feel this way.",
+            "I’m here with you."
+        ];
+
+        return currentMode === "happy"
+            ? happyReplies[Math.floor(Math.random() * happyReplies.length)]
+            : sadReplies[Math.floor(Math.random() * sadReplies.length)];
+    }
+
+    function scrollDown() {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
