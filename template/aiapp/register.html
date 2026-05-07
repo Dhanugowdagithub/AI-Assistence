@@ -121,7 +121,7 @@
         <!-- Optional (if you later add profile model) -->
         <div class="input-group">
             <label>Phone Number</label>
-            <input type="tel" name="phone" placeholder="Enter your phone number">
+            <input type="tel" name="phone" placeholder="Enter your phone number"   maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
         </div>
 
         <div class="input-group">
@@ -136,12 +136,12 @@
 
         <div class="input-group">
             <label>Password</label>
-            <input type="password" name="password1" placeholder="Create a password" required>
+            <input type="password" name="password1" placeholder="Create a password" maxlength="12" oninput="this.value=this.value.replace(/[^A-Za-z0-9@$!&%]/g,'')" required>
         </div>
 
         <div class="input-group">
             <label>Confirm Password</label>
-            <input type="password" name="password2" placeholder="Confirm your password" required>
+            <input type="password" name="password2" placeholder="Confirm your password" maxlength="12" oninput="this.value=this.value.replace(/[^A-Za-z0-9@$!&%]/g,'')" required>
         </div>
 
         <button type="submit" class="btn">Register</button>
@@ -154,4 +154,5 @@
 </div>
 
 </body>
+
 </html>

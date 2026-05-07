@@ -1,98 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     {% include 'aiapp/cdnlines.html' %}
-    <title>Daily Check-In</title>
+
+    <title>Daily Mental Health Check-In</title>
 
     <style>
+
         body {
             font-family: Arial, sans-serif;
-            text-align: center;
             background: linear-gradient(to right, #A8E6CF, #DCEDC1);
-            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
         }
 
         .checkin-container {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-            display: inline-block;
+            width: 450px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
         }
 
-        .mood-btn {
-            padding: 10px 20px;
-            margin: 5px;
-            font-size: 16px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .happy { background: #ffcc00; color: black; }
-        .neutral { background: #3498db; color: white; }
-        .sad { background: #e74c3c; color: white; }
-
-        .mood-btn:hover {
-            opacity: 0.8;
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
         }
 
         textarea {
             width: 100%;
-            height: 80px;
+            height: 120px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 15px;
+            outline: none;
             margin-top: 10px;
-            padding: 8px;
+            box-sizing: border-box;
         }
 
-        .error { color: red; }
-        .success { color: green; }
+        textarea:focus {
+            border-color: #3498db;
+        }
+
+        .send-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #3498db;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            background: #2980b9;
+        }
+
+        .response-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f5f5f5;
+            text-align: left;
+        }
+
+        .mood {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .happy-text {
+            color: #27ae60;
+        }
+
+        .sad-text {
+            color: #e74c3c;
+        }
+
+        .neutral-text {
+            color: #3498db;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+
     </style>
+
 </head>
+
 <body>
 
-<h2>Daily Mental Health Check-In</h2>
+    <div class="checkin-container">
 
-<div class="checkin-container">
+        <h2>
+            Daily Mental Health Check-In
+        </h2>
 
-    {% if error %}
-        <p class="error">{{ error }}</p>
-    {% endif %}
+        {% if error %}
+            <p class="error">
+                {{ error }}
+            </p>
+        {% endif %}
 
-    {% if success %}
-        <p class="success">{{ success }}</p>
-    {% else %}
+        {% if success %}
+            <p class="success">
+                {{ success }}
+            </p>
+        {% endif %}
 
-    <form method="POST">
-        {% csrf_token %}
+        <form method="POST">
 
-        <p>How are you feeling today?</p>
+            {% csrf_token %}
 
-        <!-- Mood buttons -->
-        <button type="submit" class="mood-btn happy" name="mood" value="Happy 😊">
-            Happy
-        </button>
+            <textarea
+                name="note"
+                placeholder="Talk to me... How are you feeling today?"
+                required
+            ></textarea>
 
-        <button type="submit" class="mood-btn neutral" name="mood" value="Neutral 😐">
-            Neutral
-        </button>
+            <button type="submit"
+                    class="send-btn">
 
-        <button type="submit" class="mood-btn sad" name="mood" value="Sad 😔">
-            Sad
-        </button>
+                Send Message
 
-        <br><br>
+            </button>
 
-        <textarea name="note" placeholder="Write how you feel today..."></textarea>
+        </form>
 
-    </form>
+        {% if detected_mood %}
 
-    {% endif %}
+            <div class="response-box">
 
-</div>
+                <div class="mood">
 
+                    Detected Mood :
+
+                    {% if detected_mood == "Happy 😊" %}
+
+                        <span class="happy-text">
+                            {{ detected_mood }}
+                        </span>
+
+                    {% elif detected_mood == "Sad 😔" %}
+
+                        <span class="sad-text">
+                            {{ detected_mood }}
+                        </span>
+
+                    {% else %}
+
+                        <span class="neutral-text">
+                            {{ detected_mood }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <p>
+                    {{ response }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
 
 </body>
+
 </html>

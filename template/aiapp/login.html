@@ -105,15 +105,15 @@
 
             <div class="input-group">
                 <label for="username">Username</label>
-                <input type="text" name="username" placeholder="username" required>
+                <input type="text" name="username" placeholder="username" required minimum="3">
             </div>
 
             <div class="input-group">
                 <label for="password">Password</label>
-                <input type="password" name="password" placeholder="password" required>
+                <input type="password" name="password" placeholder="password" required minimum="6">
             </div>
 
-            <button type="submit" class="btn">LOGIN</button>
+            <button type="submit" class="btn" onclick="validateForm">LOGIN</button>
         </form>
 
         <div class="options">
@@ -126,4 +126,23 @@
     <div class="footer">Get In Touch</div>
 
 </body>
+<script>
+function validateForm() {
+    let username = document.querySelector("input[name='username']").value;
+    let password = document.querySelector("input[name='password']").value;
+    let errorDiv = document.querySelector(".error");
+
+    if (username.length < 3) {
+        errorDiv.innerText = "Username must be at least 3 characters";
+        return false;
+    }
+
+    if (password.length < 6) {
+        errorDiv.innerText = "Password must be at least 6 characters";
+        return false;
+    }
+
+    return true;
+}
+</script>
 </html>

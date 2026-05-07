@@ -1,94 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {%  include 'aiapp/cdnlines.html' %}
-    <title>AI based digital solutions</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-        body {
-            background-image: url('https://source.unsplash.com/1600x900/?technology,security'); /* Change to your background */
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .forgot-container {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
-            width: 400px;
-            text-align: center;
-        }
-        .forgot-container h2 {
-            margin-bottom: 20px;
-            font-size: 22px;
-            color: #333;
-        }
-        .input-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-        .input-group label {
-            font-size: 14px;
-            color: #555;
-        }
-        .input-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            margin-top: 5px;
-            font-size: 16px;
-        }
-        .btn {
-            background-color: #007bff;
-            color: white;
-            padding: 10px;
-            width: 100%;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .btn:hover {
-            background-color: #0056b3;
-        }
-        .login-link {
-            margin-top: 10px;
-            font-size: 14px;
-        }
-        .login-link a {
-            color: #007bff;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .container h2 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .container p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff6f00;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e65c00;
+    }
+
+    .links {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .links a {
+      text-decoration: none;
+      color: #ff6f00;
+    }
+
+    .links a:hover {
+      text-decoration: underline;
+    }
+
+    .success {
+      display: none;
+      color: green;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    @media(max-width: 480px) {
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="forgot-container">
-        <h2>Forgot Password</h2>
-        <p>Enter your registered email or phone number to reset your password.</p>
-        <form action="#">
-            <div class="input-group">
-                <label for="email-phone">Email or Phone</label>
-                <input type="text" id="email-phone" placeholder="Enter your email or phone number" required>
-            </div>
-            <button type="submit" class="btn">Reset Password</button>
-        </form>
-        <div class="login-link">
-            <a href="login.html">Back to Login</a>
-        </div>
+  <div class="container">
+    <h2>Forgot Password</h2>
+    <p>Enter your email to reset your password</p>
+
+  <form method="POST">
+  {% csrf_token %}
+  
+  <div class="input-group">
+    <label>Email Address</label>
+    <input type="email" name="email" required>
+  </div>
+
+  <button type="submit" class="btn">Send Reset Link</button>
+</form>
+
+    <div class="success" id="successMsg">
+      ✔ Reset link sent to your email
     </div>
 
+    <div class="links">
+      <p><a href="{% url 'login' %}">Back to Login</a></p>
+    </div>
+  </div>
+ <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+  emailjs.init("YOUR_PUBLIC_KEY");
+})();
+</script>
+
+<script>
+function handleSubmit(event) {
+  event.preventDefault();
+
+  let email = document.getElementById("email").value;
+  let token = Math.random().toString(36).substring(2, 15);
+  let resetLink = `http://127.0.0.1:8000/reset-password/${token}/`;
+
+  emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+    user_email: email,
+    reset_link: resetLink
+  })
+  .then(function() {
+      document.getElementById("successMsg").innerText = "Reset link sent to your email";
+      document.getElementById("successMsg").style.display = "block";
+  }, function(error) {
+      console.log(error);
+      alert("Failed to send email");
+  });
+}
+</script>
 </body>
 </html>

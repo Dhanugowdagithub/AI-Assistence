@@ -35,4 +35,5 @@ urlpatterns = [
     path('medical_availability/', views.medical_availability, name='medical_availability'),
     path('resource_recognition/',views.resource_recognition,name='resource_recognition'),
     path('cdnlines/',views.cdnlines,name='cdnlines'),
+    path('reset-password/<int:user_id>/',views.reset_password,name='reset_password'),
 ]
